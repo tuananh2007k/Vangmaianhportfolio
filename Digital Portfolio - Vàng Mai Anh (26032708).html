@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vàng Mai Anh · Nhật ký Năng lực số | VNU-USSH</title>
+  <!-- Google Fonts: Playfair Display, Dancing Script & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — SOFT BOTANICAL EDITORIAL JOURNAL
+       ========================================================================== */
+    :root {
+      --bg-silk: #FDF8F6;          /* Kem sữa ấm — nền chính */
+      --bg-pearl: #FFFFFF;         /* Giấy viết trắng ngà */
+      --bg-rose-mist: #F8EDF0;     /* Callout / trích dẫn dịu */
+      --bg-sage: #EFF3EE;          /* Xanh trà dịu — kiểm chứng / Xanh */
+      --bg-champagne: #FBF5E8;     /* Vàng kem nhẹ — Mức Vàng */
+      --bg-red-soft: #FBECEE;      /* Đỏ phấn nhạt — Mức Đỏ */
+
+      --border-soft: #EEDFE2;      /* Viền mảnh thanh lịch */
+      --border-rose: #DEC3C9;
+
+      --plum: #7A3E4E;             /* Hồng mận trầm — chủ đạo */
+      --plum-deep: #5C2B38;
+      --rose-gold: #C98A95;        /* Hồng vàng nhấn */
+      --antique-gold: #B88B58;     /* Vàng đồng nhạt */
+      --sage-text: #355742;
+      --amber-text: #8A6118;
+      --red-text: #9E3342;
+
+      --text-main: #3A2E32;        /* Đen nâu ấm dễ đọc */
+      --text-muted: #78656B;       /* Chú thích */
+
+      --shadow-soft: 0 8px 28px rgba(122, 62, 78, 0.06);
+      --shadow-hover: 0 14px 36px rgba(122, 62, 78, 0.11);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-script: 'Dancing Script', cursive;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --sidebar-w: 280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-silk);
+      background-image: radial-gradient(rgba(201, 138, 149, 0.12) 0.75px, transparent 0.75px);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4.serif {
+      font-family: var(--font-serif);
+      color: var(--plum);
+      line-height: 1.32;
+    }
+
+    .script {
+      font-family: var(--font-script);
+      color: var(--plum);
+    }
+
+    a {
+      color: var(--plum);
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT: FIXED LEFT-SIDEBAR JOURNAL SPINE + CONTENT AREA
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Fixed Left Sidebar (Desktop) */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--bg-pearl);
+      border-right: 1px solid var(--border-soft);
+      padding: 1.6rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 900;
+      overflow-y: auto;
+      box-shadow: 4px 0 24px rgba(122, 62, 78, 0.04);
+    }
+
+    .sidebar-brand {
+      text-align: center;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px dashed var(--border-rose);
+      margin-bottom: 1.15rem;
+    }
+
+    .arch-monogram {
+      width: 66px;
+      height: 78px;
+      margin: 0 auto 0.65rem;
+      border-radius: 999px 999px 14px 14px;
+      background: linear-gradient(160deg, var(--bg-rose-mist) 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--rose-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85), var(--shadow-soft);
+    }
+
+    .arch-monogram span {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--plum);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .sidebar-name {
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1.2;
+    }
+
+    .sidebar-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .spine-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .spine-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--antique-gold);
+      margin: 0.35rem 0.5rem 0.25rem;
+    }
+
+    .spine-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .spine-btn:hover {
+      background: var(--bg-rose-mist);
+      color: var(--plum);
+    }
+
+    .spine-btn.active {
+      background: var(--bg-rose-mist);
+      border-color: var(--border-rose);
+      color: var(--plum);
+      font-weight: 600;
+    }
+
+    .spine-sublist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin: 0.15rem 0 0.45rem 0.9rem;
+      padding-left: 0.7rem;
+      border-left: 1.5px solid var(--border-soft);
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .spine-sublist.collapsed {
+      display: none;
+    }
+
+    .spine-subbtn {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .spine-subbtn:hover {
+      color: var(--plum);
+      background: var(--bg-silk);
+    }
+
+    .spine-subbtn.active {
+      color: var(--plum);
+      background: var(--bg-rose-mist);
+      font-weight: 600;
+    }
+
+    .spine-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--rose-gold);
+      min-width: 18px;
+    }
+
+    .sidebar-footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-rose);
+    }
+
+    .progress-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-rose-mist);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16%;
+      background: linear-gradient(90deg, var(--rose-gold), var(--plum));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .goal-pill {
+      margin-top: 0.75rem;
+      background: var(--bg-sage);
+      color: var(--sage-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.4rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #D3E0D1;
+    }
+
+    /* Mobile Header & Drawer */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 850;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.7rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .mobile-brand .script {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .drawer-toggle {
+      background: var(--bg-rose-mist);
+      color: var(--plum);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 46, 50, 0.32);
+      z-index: 880;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    /* Main Content Canvas */
+    .content-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 2.25rem 2.25rem 4rem;
+      min-width: 0;
+    }
+
+    .content-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .view-section {
+      display: none;
+      animation: pageBloom 0.4s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes pageBloom {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       3. SHARED EDITORIAL COMPONENTS
+       ========================================================================== */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-rose-mist);
+      color: var(--plum);
+      border: 1px solid var(--border-soft);
+    }
+
+    .pill-badge.sage {
+      background: var(--bg-sage);
+      color: var(--sage-text);
+      border-color: #D2DFD0;
+    }
+
+    .pill-badge.champagne {
+      background: var(--bg-champagne);
+      color: var(--amber-text);
+      border-color: #EAD8B0;
+    }
+
+    .pill-badge.soft-red {
+      background: var(--bg-red-soft);
+      color: var(--red-text);
+      border-color: #EBC9CE;
+    }
+
+    .btn-plum {
+      background: var(--plum);
+      color: #FFFFFF;
+      border: 1px solid var(--plum);
+      border-radius: 999px;
+      padding: 0.72rem 1.45rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 6px 18px rgba(122, 62, 78, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .btn-plum:hover {
+      background: var(--plum-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-pearl);
+      color: var(--plum);
+      border: 1px solid var(--border-rose);
+      border-radius: 999px;
+      padding: 0.72rem 1.45rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-rose-mist);
+      transform: translateY(-1px);
+    }
+
+    .paper-card {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .callout-rose {
+      background: var(--bg-rose-mist);
+      border-left: 4px solid var(--rose-gold);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.15rem 1.35rem;
+      margin: 1.1rem 0;
+    }
+
+    .callout-sage {
+      background: var(--bg-sage);
+      border-left: 4px solid #6F957B;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.15rem 1.35rem;
+      margin: 1.1rem 0;
+    }
+
+    .callout-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .botanical-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 2.35rem 0 1.75rem;
+      color: var(--rose-gold);
+    }
+
+    .botanical-divider::before,
+    .botanical-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-rose), transparent);
+    }
+
+    .sec-heading {
+      font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+      margin-bottom: 0.45rem;
+    }
+
+    .sec-lead {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      max-width: 720px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      margin: 1rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-rose-mist);
+      color: var(--plum);
+      font-weight: 700;
+      padding: 0.85rem 0.95rem;
+      border-bottom: 1px solid var(--border-rose);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 0.95rem;
+      border-top: 1px solid #F3E8EA;
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: #FFFCFB;
+    }
+
+    .fig-caption {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.6rem;
+    }
+
+    /* Accordion */
+    .accordion-item {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+
+    .accordion-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--plum);
+    }
+
+    .accordion-head:hover {
+      background: var(--bg-silk);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 1.15rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 0.85rem;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    .accordion-icon {
+      transition: transform 0.25s ease;
+      color: var(--rose-gold);
+      font-weight: 700;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* ==========================================================================
+       4. TRANG LỜI NGỎ (HOME)
+       ========================================================================== */
+    .hero-journal {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 2.25rem;
+      align-items: center;
+      background: linear-gradient(145deg, #FFFFFF 0%, #FAF0F2 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 2.25rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-journal h1 {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-weight: 600;
+      margin: 0.85rem 0 1rem;
+      color: var(--plum);
+    }
+
+    .hero-intro {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .arch-portrait {
+      background: var(--bg-pearl);
+      border: 1.5px solid var(--border-rose);
+      border-radius: 999px 999px 24px 24px;
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      box-shadow: inset 0 0 0 6px var(--bg-silk), var(--shadow-soft);
+    }
+
+    .arch-portrait .monogram-lg {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1.1;
+      margin: 0.25rem 0;
+    }
+
+    .arch-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-pill {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--plum);
+    }
+
+    .stat-pill span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Vertical Reading Ribbon (Mục lục 6 chương) */
+    .reading-ribbon {
+      position: relative;
+      padding-left: 2rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .reading-ribbon::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--rose-gold), var(--border-soft));
+    }
+
+    .ribbon-item {
+      position: relative;
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ribbon-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-pearl);
+      border: 2.5px solid var(--rose-gold);
+      transition: background 0.2s ease;
+    }
+
+    .ribbon-item:hover {
+      border-color: var(--rose-gold);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .ribbon-item:hover::before {
+      background: var(--plum);
+      border-color: var(--plum);
+    }
+
+    .ribbon-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--antique-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ribbon-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--plum);
+      font-weight: 600;
+      margin: 0.15rem 0;
+    }
+
+    .ribbon-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. HÀNH TRÌNH 6 CHƯƠNG (OVERVIEW ROWS) & CHAPTER HEADER
+       ========================================================================== */
+    .filter-pills {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-pill {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--plum);
+      border-color: var(--rose-gold);
+    }
+
+    .filter-pill.active {
+      background: var(--plum);
+      color: #FFFFFF;
+      border-color: var(--plum);
+    }
+
+    .spine-row {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--rose-gold);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s ease;
+    }
+
+    .spine-row:hover {
+      border-left-color: var(--plum);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .spine-row-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rose-gold);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .spine-row-num small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Chapter Metadata Card */
+    .chapter-banner {
+      background: linear-gradient(135deg, #7A3E4E 0%, #995567 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chapter-banner h1 {
+      color: #FFFFFF;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      margin: 0.5rem 0 1.25rem;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .meta-strip span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #F4DCE2;
+    }
+
+    .meta-strip strong {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .part-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.32rem;
+      margin: 2rem 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .roman-badge {
+      background: var(--bg-rose-mist);
+      color: var(--plum);
+      border: 1px solid var(--border-rose);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .chapter-pager {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-rose);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       6. CHƯƠNG 01: EXPLORER & TREE VIEW
+       ========================================================================== */
+    .explorer-mock {
+      background: #FFFFFF;
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 1rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .explorer-top {
+      background: var(--bg-rose-mist);
+      padding: 0.55rem 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--plum);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tree-container {
+      background: #2D2327;
+      color: #F6ECEF;
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.9;
+      margin: 1rem 0;
+      border: 1px solid #4A383F;
+      overflow-x: auto;
+    }
+
+    .tree-list, .tree-sub {
+      list-style: none;
+    }
+
+    .tree-sub {
+      margin-left: 1.3rem;
+      padding-left: 0.85rem;
+      border-left: 1px dashed #7D626B;
+    }
+
+    .tree-sub.collapsed {
+      display: none;
+    }
+
+    .tree-btn {
+      background: none;
+      border: none;
+      color: #F3C4CE;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.1rem 0.25rem;
+      border-radius: 4px;
+    }
+
+    .tree-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tree-file {
+      color: #D7E6DC;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tree-note {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: #BAA3AB;
+    }
+
+    /* ==========================================================================
+       7. CHƯƠNG 02: SEARCH OPERATORS & GOOGLE SCHOLAR MOCK
+       ========================================================================== */
+    .query-card {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .query-code {
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+      color: var(--plum);
+      background: var(--bg-silk);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .copy-btn {
+      background: var(--bg-rose-mist);
+      color: var(--plum);
+      border: 1px solid var(--border-rose);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .copy-btn:hover {
+      background: var(--plum);
+      color: #FFFFFF;
+    }
+
+    .scholar-mock {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .scholar-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1.5px solid var(--border-rose);
+      border-radius: 999px;
+      padding: 0.55rem 1rem;
+      font-family: 'Consolas', monospace;
+      font-size: 0.84rem;
+      color: var(--plum);
+      background: var(--bg-silk);
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .scholar-res {
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .scholar-res:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       8. CHƯƠNG 03 & 04: TABS, KANBAN, DOCS, DRIVE, TEAMS MOCKS
+       ========================================================================== */
+    .soft-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .soft-tab {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .soft-tab.active {
+      background: var(--plum);
+      color: #FFFFFF;
+      border-color: var(--plum);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: pageBloom 0.3s ease;
+    }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+      background: var(--bg-rose-mist);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+    }
+
+    .kanban-col {
+      background: var(--bg-pearl);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .kanban-head {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--plum);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .k-card {
+      background: var(--bg-silk);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.65rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    .k-card:last-child { margin-bottom: 0; }
+
+    .docs-mock {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 1.25rem;
+    }
+
+    .docs-suggest {
+      background: var(--bg-sage);
+      color: var(--sage-text);
+      padding: 0.08rem 0.3rem;
+      border-radius: 4px;
+      text-decoration: underline;
+    }
+
+    .docs-comment {
+      background: var(--bg-champagne);
+      border: 1px solid #EAD8B0;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .teams-mock {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .teams-msg {
+      background: var(--bg-silk);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--plum);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       9. CHƯƠNG 05: INFOGRAPHIC BẢO VỆ DỮ LIỆU CÁ NHÂN (TỶ LỆ 4:5 DỌC)
+       ========================================================================== */
+    .info-privacy {
+      max-width: 560px;
+      margin: 1.25rem auto;
+      background: linear-gradient(180deg, #103563 0%, #1C5191 27%, #F5F9FF 27%, #F5F9FF 100%);
+      border-radius: 20px;
+      border: 2px solid #1C5191;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(16, 53, 99, 0.16);
+      color: #1E293B;
+    }
+
+    .info-privacy-head {
+      padding: 1.65rem 1.4rem 1.1rem;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .info-privacy-badge {
+      display: inline-block;
+      background: #F6C431;
+      color: #103563;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-privacy-head h3 {
+      font-family: var(--font-sans);
+      color: #FFFFFF;
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 0.35rem;
+    }
+
+    .info-privacy-visual {
+      background: #FFFFFF;
+      margin: 0 1.25rem 1rem;
+      border-radius: 14px;
+      padding: 0.85rem;
+      border: 1px solid #D6E4F5;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(16, 53, 99, 0.08);
+    }
+
+    .info-privacy-list {
+      padding: 0 1.25rem 1.25rem;
+      display: grid;
+      gap: 0.68rem;
+    }
+
+    .info-privacy-item {
+      background: #FFFFFF;
+      border: 1px solid #D6E4F5;
+      border-left: 5px solid #1C5191;
+      border-radius: 10px;
+      padding: 0.72rem 0.9rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .info-p-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1C5191;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-p-cta {
+      background: #F6C431;
+      color: #103563;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 0.95rem 1.2rem;
+    }
+
+    /* ==========================================================================
+       10. CHƯƠNG 06: INFOGRAPHIC 5T
+       ========================================================================== */
+    .info-5t {
+      background: var(--bg-pearl);
+      border: 1.5px solid var(--border-rose);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .grid-5t {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 1.1rem 0;
+    }
+
+    .t-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.7rem;
+      background: var(--bg-silk);
+      text-align: center;
+    }
+
+    .t-box.stop {
+      background: var(--bg-red-soft);
+      border-color: #E3A7AF;
+    }
+
+    .t-box.go {
+      background: var(--bg-sage);
+      border-color: #A5C4AB;
+    }
+
+    .t-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--plum);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .t-box.stop .t-num { background: var(--red-text); }
+    .t-box.go .t-num { background: var(--sage-text); }
+
+    /* ==========================================================================
+       11. TRANG CUỐI · TỰ BẠCH (SKILLS BAR & LETTER)
+       ========================================================================== */
+    .letter-card {
+      background: var(--bg-pearl);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-xl);
+      padding: 2.35rem 2.15rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .skill-row {
+      margin-bottom: 1rem;
+    }
+
+    .skill-row:last-child { margin-bottom: 0; }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--plum);
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: var(--bg-rose-mist);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--plum));
+    }
+
+    .skill-fill.sage {
+      background: linear-gradient(90deg, #9BB6A1, var(--sage-text));
+    }
+
+    .signature-block {
+      text-align: right;
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px dashed var(--border-rose);
+    }
+
+    .signature-block .script {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast feedback (thay thế hoàn toàn alert) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--plum);
+      color: #FFFFFF;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .content-area {
+        margin-left: 0;
+        padding: 1.4rem 1rem 3.5rem;
+      }
+
+      .hero-journal {
+        grid-template-columns: 1fr;
+        padding: 1.75rem 1.35rem;
+      }
+
+      .grid-3, .grid-5t, .stat-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-strip, .kanban-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .docs-mock {
+        grid-template-columns: 1fr;
+      }
+
+      .spine-row {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      .spine-row-num {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .meta-strip, .kanban-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .letter-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .chapter-banner {
+        padding: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Bar -->
+  <div class="mobile-bar">
+    <div class="mobile-brand" onclick="openView('home')" role="button" tabindex="0">
+      <span class="script">Vàng Mai Anh</span>
+    </div>
+    <button class="drawer-toggle" onclick="toggleMobileDrawer()" aria-label="Mở mục lục">☰ Mục lục</button>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleMobileDrawer(false)"></div>
+
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar (Journal Spine) -->
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục cuốn sổ">
+      <div>
+        <div class="sidebar-brand">
+          <div class="arch-monogram" aria-hidden="true">
+            <svg width="24" height="14" viewBox="0 0 24 14" fill="none" style="margin-bottom:2px;">
+              <path d="M12 13C12 13 6 8 3 2C8 3 11 7 12 11C13 7 16 3 21 2C18 8 12 13 12 13Z" stroke="#C98A95" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>MA</span>
+          </div>
+          <div class="sidebar-name">Vàng Mai Anh</div>
+          <div class="sidebar-meta">MSV: 26032708 · K71 Văn học<br/>VNU-USSH · ĐHQGHN</div>
+        </div>
+
+        <nav class="spine-nav">
+          <div class="spine-label">Mục lục cuốn sổ</div>
+          <button class="spine-btn active" data-nav="home" onclick="openView('home')">
+            <span>Lời ngỏ</span>
+            <span style="color:var(--rose-gold); font-size:0.8rem;">✦</span>
+          </button>
+
+          <button class="spine-btn" data-nav="projects" onclick="toggleChaptersMenu()">
+            <span>Hành trình 6 Chương</span>
+            <span id="chapArrow" style="font-size:0.75rem; color:var(--rose-gold);">▾</span>
+          </button>
+          <div class="spine-sublist" id="chapSublist">
+            <button class="spine-subbtn" data-nav="projects" onclick="openView('projects')">
+              <span class="spine-num">∞</span> Tổng quan 6 Chương
+            </button>
+            <button class="spine-subbtn" data-nav="ch1" onclick="openView('ch1')">
+              <span class="spine-num">01</span> Quản lý tệp & thư mục
+            </button>
+            <button class="spine-subbtn" data-nav="ch2" onclick="openView('ch2')">
+              <span class="spine-num">02</span> Tìm kiếm & thẩm định
+            </button>
+            <button class="spine-subbtn" data-nav="ch3" onclick="openView('ch3')">
+              <span class="spine-num">03</span> Nghệ thuật viết Prompt
+            </button>
+            <button class="spine-subbtn" data-nav="ch4" onclick="openView('ch4')">
+              <span class="spine-num">04</span> Hợp tác trực tuyến
+            </button>
+            <button class="spine-subbtn" data-nav="ch5" onclick="openView('ch5')">
+              <span class="spine-num">05</span> Sáng tạo cùng AI
+            </button>
+            <button class="spine-subbtn" data-nav="ch6" onclick="openView('ch6')">
+              <span class="spine-num">06</span> AI có trách nhiệm · 5T
+            </button>
+          </div>
+
+          <button class="spine-btn" data-nav="summary" onclick="openView('summary')">
+            <span>Trang cuối · Tự bạch</span>
+            <span style="color:var(--rose-gold); font-size:0.8rem;">❦</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="progress-caption">
+          <span>Tiến độ đọc cuốn sổ</span>
+          <span id="progressText">1 / 6</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="goal-pill">Mục tiêu: Xuất sắc · 6/6 Chương</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-area">
+      <div class="content-inner">
+
+        <!-- ==================================================================
+             VIEW 1: LỜI NGỎ (HOME)
+             ================================================================== -->
+        <section id="view-home" class="view-section active">
+          <div class="hero-journal">
+            <div>
+              <span class="pill-badge">Nhật ký Năng lực số · Học kỳ I · 2026–2027</span>
+              <h1>Khi con chữ gặp gỡ công nghệ dịu dàng</h1>
+              <p class="hero-intro">
+                Xin chào, mình là <strong>Vàng Mai Anh</strong> (MSV: <strong>26032708</strong>) — sinh viên <strong>Ngành Văn học, Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội (VNU-USSH)</strong>. Đây là cuốn nhật ký học thuật nhỏ lưu giữ 6 chương thực hành của mình trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-plum" onclick="openView('projects')">Mở Hành trình 6 Chương →</button>
+                <button class="btn-ghost" onclick="openView('summary')">Đọc Trang Tự bạch</button>
+              </div>
+            </div>
+
+            <div class="arch-portrait">
+              <!-- SVG Botanical Daisy / Branch -->
+              <svg width="86" height="44" viewBox="0 0 86 44" fill="none" aria-hidden="true">
+                <path d="M12 36C26 22 43 18 43 18C43 18 60 22 74 36" stroke="#C98A95" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="43" cy="14" r="4" fill="#F8EDF0" stroke="#7A3E4E" stroke-width="1.2"/>
+                <path d="M43 4V8M43 20V24M33 14H37M49 14H53M36 7L39 10M47 18L50 21M50 7L47 10M39 18L36 21" stroke="#C98A95" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              <div class="monogram-lg">MA</div>
+              <div class="script" style="font-size:1.55rem;">Vàng Mai Anh</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">VNU 1001 QHX15-16 / K71 VH. A</div>
+              <p class="arch-quote">
+                “Giữa trang giấy nhật ký thơm mùi mực và màn hình sáng đèn, mình học cách gìn giữ cảm xúc nhân văn bằng tư duy công nghệ ngăn nắp.”
+              </p>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <strong>06 Chương</strong>
+              <span>Thực hành hoàn chỉnh theo chuẩn Rubric</span>
+            </div>
+            <div class="stat-pill">
+              <strong>Xuất sắc</strong>
+              <span>Mục tiêu học tập (Mức 4: 8.1–10/10)</span>
+            </div>
+            <div class="stat-pill">
+              <strong>02 Hành trình</strong>
+              <span>Giáo viên Ngữ văn & Nhà báo</span>
+            </div>
+          </div>
+
+          <div class="botanical-divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none"><path d="M12 15C12 15 5 9 2 2C7 3 11 7 12 12C13 7 17 3 22 2C19 9 12 15 12 15Z" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+
+          <h2 class="sec-heading">Vài nét nhỏ về mình</h2>
+          <p class="sec-lead">Những điều bình dị nuôi dưỡng cảm hứng học tập và cách mình tiếp cận thế giới số mỗi ngày.</p>
+          <div class="grid-3">
+            <div class="paper-card">
+              <span class="pill-badge" style="margin-bottom:0.7rem;">Sở thích</span>
+              <h3 style="font-size:1.15rem; margin-bottom:0.4rem;">Viết nhật ký & Đọc sách</h3>
+              <p style="font-size:0.9rem; color:var(--text-muted);">
+                Mình có thói quen <strong>viết nhật ký mỗi tối</strong> để lắng nghe cảm xúc và rèn sự mạch lạc của câu chữ. Bên cạnh đó, việc <strong>đọc sách văn học và báo chí</strong> giúp mình bồi đắp vốn từ, chiều sâu nhân văn và tư duy phản biện.
+              </p>
+            </div>
+            <div class="paper-card">
+              <span class="pill-badge sage" style="margin-bottom:0.7rem;">Điểm mạnh</span>
+              <h3 style="font-size:1.15rem; margin-bottom:0.4rem;">Tỉ mỉ & Ham học hỏi</h3>
+              <p style="font-size:0.9rem; color:var(--text-muted);">
+                Mình yêu sự ngăn nắp, giàu thấu cảm với ngôn ngữ và luôn sẵn sàng làm quen với công cụ mới. Với mình, học công nghệ không phải chạy theo trào lưu mà là cách chăm chút cho tri thức thêm gọn gàng.
+              </p>
+            </div>
+            <div class="paper-card">
+              <span class="pill-badge champagne" style="margin-bottom:0.7rem;">Phong cách học</span>
+              <h3 style="font-size:1.15rem; margin-bottom:0.4rem;">Chậm mà chắc, có kiểm chứng</h3>
+              <p style="font-size:0.9rem; color:var(--text-muted);">
+                Mình thích tự phác thảo ý tưởng bằng tay trước, sau đó mới dùng AI như người bạn phản biện và luôn mở tài liệu gốc kiểm chứng trước khi đặt bút kết luận.
+              </p>
+            </div>
+          </div>
+
+          <div class="botanical-divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none"><path d="M12 15C12 15 5 9 2 2C7 3 11 7 12 12C13 7 17 3 22 2C19 9 12 15 12 15Z" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+
+          <h2 class="sec-heading">Hai hành trình mình hướng tới</h2>
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="paper-card" style="border-top:4px solid var(--plum);">
+              <div class="script" style="font-size:1.45rem; color:var(--rose-gold);">Hành trình thứ nhất</div>
+              <h3 style="margin:0.2rem 0 0.5rem;">Người gieo chữ — Giáo viên Ngữ văn</h3>
+              <p style="font-size:0.92rem; color:var(--text-muted);">
+                Ứng dụng công nghệ số và AI có trách nhiệm để thiết kế bài giảng sinh động, trực quan hóa tác phẩm văn học và khơi dậy niềm say mê đọc sách nơi học trò mà vẫn giữ trọn năng lực tư duy độc lập.
+              </p>
+            </div>
+            <div class="paper-card" style="border-top:4px solid var(--rose-gold);">
+              <div class="script" style="font-size:1.45rem; color:var(--antique-gold);">Hành trình thứ hai</div>
+              <h3 style="margin:0.2rem 0 0.5rem;">Người kể chuyện trung thực — Nhà báo</h3>
+              <p style="font-size:0.92rem; color:var(--text-muted);">
+                Kết hợp kỹ năng tìm kiếm – thẩm định nguồn tin chuẩn xác, tư duy biên tập sắc sảo và đạo đức nghề nghiệp trước thông tin giả hay ảo giác AI để viết nên những trang tin tử tế, đáng tin cậy.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout-rose" style="margin-top:2rem;">
+            <span class="callout-title">Vì sao cuốn Portfolio này ra đời?</span>
+            <p style="font-size:0.93rem;">
+              Mình xây dựng cuốn sổ số này với ba tâm niệm nhỏ: <strong>(1)</strong> Lưu giữ thành quả học tập một cách có hệ thống; <strong>(2)</strong> Minh chứng năng lực số gắn liền với chiều sâu nhân văn; và <strong>(3)</strong> Thực hành sử dụng AI minh bạch, tôn trọng liêm chính học thuật ngay từ những học kỳ đầu đại học.
+            </p>
+          </div>
+
+          <div class="botanical-divider" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none"><path d="M12 15C12 15 5 9 2 2C7 3 11 7 12 12C13 7 17 3 22 2C19 9 12 15 12 15Z" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+
+          <h2 class="sec-heading">Mục lục nhanh 6 Chương</h2>
+          <p class="sec-lead">Nhấn vào từng dòng trên dải hành trình để lật mở ngay chương tương ứng.</p>
+          <div class="reading-ribbon">
+            <div class="ribbon-item" onclick="openView('ch1')">
+              <div>
+                <div class="ribbon-meta">Chương 01 · Mục 1.4</div>
+                <div class="ribbon-title">Gìn giữ từng trang tài liệu ngăn nắp</div>
+                <div class="ribbon-desc">11 thao tác File Explorer, cây thư mục Văn học – Nhật ký và quy tắc đặt tên tệp chuẩn hóa.</div>
+              </div>
+              <span class="pill-badge">Mở →</span>
+            </div>
+            <div class="ribbon-item" onclick="openView('ch2')">
+              <div>
+                <div class="ribbon-meta">Chương 02 · Mục 2.4</div>
+                <div class="ribbon-title">Tìm kiếm & thẩm định nguồn tin học thuật</div>
+                <div class="ribbon-desc">6 toán tử nâng cao và bảng đánh giá CRAAP cho 10 tài liệu về nữ quyền trong văn học Việt Nam.</div>
+              </div>
+              <span class="pill-badge">Mở →</span>
+            </div>
+            <div class="ribbon-item" onclick="openView('ch3')">
+              <div>
+                <div class="ribbon-meta">Chương 03 · Mục 3.4</div>
+                <div class="ribbon-title">Nghệ thuật trò chuyện cùng AI</div>
+                <div class="ribbon-desc">Đối chiếu 3 cấp độ Prompt trên 3 tác vụ học thuật & cơ chế thu hẹp không gian xác suất của LLM.</div>
+              </div>
+              <span class="pill-badge">Mở →</span>
+            </div>
+            <div class="ribbon-item" onclick="openView('ch4')">
+              <div>
+                <div class="ribbon-meta">Chương 04 · Mục 4.4</div>
+                <div class="ribbon-title">Nhịp điệu làm việc nhóm trực tuyến</div>
+                <div class="ribbon-desc">Chiến dịch “Sống xanh từ điều nhỏ” qua hệ sinh thái Trello, Google Docs, Drive và MS Teams.</div>
+              </div>
+              <span class="pill-badge">Mở →</span>
+            </div>
+            <div class="ribbon-item" onclick="openView('ch5')">
+              <div>
+                <div class="ribbon-meta">Chương 05 · Mục 5.4</div>
+                <div class="ribbon-title">Sáng tạo nội dung cùng AI</div>
+                <div class="ribbon-desc">Quy trình 5 bước kết hợp ChatGPT, DALL·E 3 và Canva AI thiết kế Infographic bảo vệ dữ liệu cá nhân.</div>
+              </div>
+              <span class="pill-badge">Mở →</span>
+            </div>
+            <div class="ribbon-item" onclick="openView('ch6')">
+              <div>
+                <div class="ribbon-meta">Chương 06 · Mục 6.4</div>
+                <div class="ribbon-title">AI có trách nhiệm — Bộ nguyên tắc 5T</div>
+                <div class="ribbon-desc">Đối chiếu mô hình Đỏ–Vàng–Xanh (NEU), xây dựng nguyên tắc 5T và giải pháp cho 5 thách thức đạo đức.</div>
+              </div>
+              <span class="pill-badge">Mở →</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW 2: HÀNH TRÌNH 6 CHƯƠNG (TỔNG QUAN)
+             ================================================================== -->
+        <section id="view-projects" class="view-section">
+          <span class="pill-badge">Tổng quan · 6 Bài tập thành phần</span>
+          <h1 class="sec-heading" style="margin-top:0.75rem;">Hành trình 6 Chương Thực hành</h1>
+          <p class="sec-lead">Chọn bộ lọc chủ đề bên dưới hoặc nhấn thẳng vào từng dòng bài viết để xem trọn vẹn mục tiêu, nhật ký thực hiện và thành phẩm.</p>
+
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="filterChapters('all', this)">Tất cả (6)</button>
+            <button class="filter-pill" onclick="filterChapters('org', this)">Tổ chức & Tìm kiếm (2)</button>
+            <button class="filter-pill" onclick="filterChapters('ai', this)">Kỹ thuật AI & Sáng tạo (2)</button>
+            <button class="filter-pill" onclick="filterChapters('ethics', this)">Hợp tác & Đạo đức (2)</button>
+          </div>
+
+          <div id="chapterRows">
+            <div class="spine-row" data-group="org">
+              <div class="spine-row-num">01<small>Mục 1.4</small></div>
+              <div>
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">Gìn giữ từng trang tài liệu ngăn nắp</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">Thiết lập cây thư mục đa tầng gắn với việc học Văn học, thói quen viết nhật ký và nghề giáo/báo chí tương lai.</p>
+                <span class="pill-badge">File Explorer</span> <span class="pill-badge sage">Naming Convention</span>
+              </div>
+              <button class="btn-ghost" onclick="openView('ch1')">Đọc chi tiết →</button>
+            </div>
+
+            <div class="spine-row" data-group="org">
+              <div class="spine-row-num">02<small>Mục 2.4</small></div>
+              <div>
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">Tìm kiếm & thẩm định nguồn tin học thuật</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">Vận dụng 6 toán tử tìm kiếm nâng cao và đánh giá 10 nguồn uy tín theo khung CRAAP về tiếng nói nữ quyền sau 1986.</p>
+                <span class="pill-badge">Google Scholar</span> <span class="pill-badge sage">Khung CRAAP</span>
+              </div>
+              <button class="btn-ghost" onclick="openView('ch2')">Đọc chi tiết →</button>
+            </div>
+
+            <div class="spine-row" data-group="ai">
+              <div class="spine-row-num">03<small>Mục 3.4</small></div>
+              <div>
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">Nghệ thuật trò chuyện cùng AI (Viết Prompt)</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">Nâng cấp câu lệnh qua 3 cấp độ trên 3 tác vụ học thuật để AI phản hồi chính xác và bám sát tài liệu gốc.</p>
+                <span class="pill-badge">Prompt Engineering</span> <span class="pill-badge champagne">CoT & Constraints</span>
+              </div>
+              <button class="btn-ghost" onclick="openView('ch3')">Đọc chi tiết →</button>
+            </div>
+
+            <div class="spine-row" data-group="ethics">
+              <div class="spine-row-num">04<small>Mục 4.4</small></div>
+              <div>
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">Nhịp điệu làm việc nhóm trực tuyến</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">Phối hợp chiến dịch “Sống xanh từ điều nhỏ” qua bộ tứ công cụ Trello, Google Docs, Google Drive và MS Teams.</p>
+                <span class="pill-badge">Trello Kanban</span> <span class="pill-badge sage">Docs · Drive · Teams</span>
+              </div>
+              <button class="btn-ghost" onclick="openView('ch4')">Đọc chi tiết →</button>
+            </div>
+
+            <div class="spine-row" data-group="ai">
+              <div class="spine-row-num">05<small>Mục 5.4</small></div>
+              <div>
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">Sáng tạo nội dung cùng AI (Infographic)</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">Phối hợp ChatGPT, DALL·E 3 và Canva AI theo quy trình 5 bước để hoàn thiện Infographic bảo vệ dữ liệu cá nhân.</p>
+                <span class="pill-badge">ChatGPT · DALL·E 3</span> <span class="pill-badge champagne">Canva AI</span>
+              </div>
+              <button class="btn-ghost" onclick="openView('ch5')">Đọc chi tiết →</button>
+            </div>
+
+            <div class="spine-row" data-group="ethics">
+              <div class="spine-row-num">06<small>Mục 6.4</small></div>
+              <div>
+                <h3 style="font-size:1.15rem; margin-bottom:0.25rem;">AI có trách nhiệm — Bộ nguyên tắc 5T</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.5rem;">Xây dựng kim chỉ nam 5T dựa trên mô hình Đỏ–Vàng–Xanh của NEU, ĐH Mở TP.HCM, UNESCO và APA.</p>
+                <span class="pill-badge sage">Nguyên tắc 5T</span> <span class="pill-badge soft-red">Đạo đức AI</span>
+              </div>
+              <button class="btn-ghost" onclick="openView('ch6')">Đọc chi tiết →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHƯƠNG 01
+             ================================================================== -->
+        <section id="view-ch1" class="view-section">
+          <div class="chapter-banner">
+            <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#FFF; border:none;">Chương 01 · Mục 1.4</span>
+            <h1>Gìn giữ từng trang tài liệu ngăn nắp</h1>
+            <div class="meta-strip">
+              <div><span>Học phần</span><strong>Máy tính & thiết bị ngoại vi</strong></div>
+              <div><span>Chủ đề</span><strong>Quản lý tệp & thư mục</strong></div>
+              <div><span>Công cụ</span><strong>Windows File Explorer</strong></div>
+              <div><span>Thành phẩm</span><strong>Cây thư mục & Quy tắc tên</strong></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">I</span> Mục tiêu</h2>
+          <p>
+            Mình muốn thành thạo trọn vẹn các thao tác tệp tin nền tảng trên máy tính, để từ đó kiến tạo một <strong>ngôi nhà số thật ngăn nắp</strong> cho 4 năm học Văn học tại VNU-USSH, góc viết nhật ký mỗi tối và kho tư liệu dành cho ước mơ làm giáo viên Ngữ văn, nhà báo sau này.
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">II</span> Nhật ký thực hiện</h2>
+          <div class="explorer-mock">
+            <div class="explorer-top">
+              <span class="dot" style="background:#E58E9A;"></span>
+              <span class="dot" style="background:#E8C37A;"></span>
+              <span class="dot" style="background:#8CB698;"></span>
+              <span>File Explorer · D:\VangMaiAnh_26032708_K71VH\</span>
+            </div>
+            <div style="padding:1rem; font-size:0.86rem; color:var(--text-muted);">
+              Mình tách toàn bộ dữ liệu học tập sang ổ <strong>D:</strong> (tách biệt với ổ hệ điều hành <strong>C:</strong>) để an tâm rằng dù máy tính có gặp sự cố phần mềm hay cần cài lại Windows, những bản thảo và ghi chép quý giá vẫn luôn nguyên vẹn.
+            </div>
+          </div>
+          <div class="fig-caption">Hình 1.1: Mô phỏng không gian lưu trữ riêng trên ổ dữ liệu D: trong Windows File Explorer.</div>
+
+          <div class="accordion-item open" style="margin-top:1rem;">
+            <button class="accordion-head" onclick="toggleAccordion(this)">
+              <span>Xem bảng 11 thao tác nền tảng đã thực hành</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="table-wrap" style="margin:0;">
+                <table>
+                  <thead><tr><th>Bước</th><th>Thao tác</th><th>Phím tắt / Cách làm</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>Mở File Explorer</td><td><code>Win + E</code></td></tr>
+                    <tr><td>2</td><td>Truy cập ổ dữ liệu riêng</td><td>Chọn <code>This PC → D:</code></td></tr>
+                    <tr><td>3</td><td>Tạo thư mục thực hành</td><td><code>New → Folder</code> → <code>ThucHanh_VangMaiAnh</code></td></tr>
+                    <tr><td>4</td><td>Tạo tệp văn bản mẫu</td><td><code>New → Text Document</code> → <code>GhiChu.txt</code></td></tr>
+                    <tr><td>5</td><td>Đổi tên tệp</td><td>Nhấn <code>F2</code> → <code>GhiChuQuanTrong.txt</code></td></tr>
+                    <tr><td>6</td><td>Tạo thư mục con</td><td>Tạo <code>TaiLieu</code> bên trong thư mục thực hành</td></tr>
+                    <tr><td>7</td><td>Sao chép (Copy)</td><td><code>Ctrl + C</code> → <code>Ctrl + V</code> vào <code>TaiLieu</code></td></tr>
+                    <tr><td>8</td><td>Di chuyển (Cut)</td><td><code>Ctrl + X</code> → <code>Ctrl + V</code> để chuyển hẳn vị trí</td></tr>
+                    <tr><td>9</td><td>Xóa tạm vào thùng rác</td><td>Chọn tệp → <code>Delete</code> (vào Recycle Bin)</td></tr>
+                    <tr><td>10</td><td>Xóa vĩnh viễn</td><td><code>Shift + Delete</code> (cân nhắc kỹ trước khi xác nhận)</td></tr>
+                    <tr><td>11</td><td>Khôi phục tệp</td><td>Mở <code>Recycle Bin</code> → chuột phải → <code>Restore</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">III</span> Thành phẩm & Góc nhìn sâu</h2>
+          <p style="font-size:0.92rem; color:var(--text-muted);">Nhấn vào tên thư mục để đóng/mở các nhánh lưu trữ của mình:</p>
+          <div class="tree-container">
+            <ul class="tree-list">
+              <li>
+                <button class="tree-btn" onclick="toggleTree(this)">📂 VangMaiAnh_26032708_K71VH/</button>
+                <ul class="tree-sub">
+                  <li>
+                    <button class="tree-btn" onclick="toggleTree(this)">📂 01_HocTap_VNU_USSH/</button>
+                    <ul class="tree-sub">
+                      <li class="tree-file">📁 HK1_2026_2027/ <span class="tree-note">— Cơ sở văn hóa, Dẫn luận ngôn ngữ...</span></li>
+                      <li class="tree-file">📁 HK2_2026_2027/ <span class="tree-note">— Phân theo từng học phần chuyên ngành</span></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <button class="tree-btn" onclick="toggleTree(this)">📂 02_NhapMon_CNS_AI/</button>
+                    <ul class="tree-sub">
+                      <li class="tree-file">📁 01_BaiTap_den_05_BaiTap/ <span class="tree-note">— Lưu báo cáo & minh chứng 5 bài đầu</span></li>
+                      <li class="tree-file">📁 06_Portfolio/ <span class="tree-note">— 20261230_VNU1001_Portfolio_VangMaiAnh_FINAL.html</span></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <button class="tree-btn" onclick="toggleTree(this)">📂 03_NhatKy_DocSach/</button>
+                    <ul class="tree-sub">
+                      <li class="tree-file">📁 NhatKy_2026/ <span class="tree-note">— Ghi chép cảm xúc mỗi tối</span></li>
+                      <li class="tree-file">📁 TrichDan_Hay/ &amp; Review_Sach/ <span class="tree-note">— Vốn từ cho viết lách</span></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <button class="tree-btn" onclick="toggleTree(this)">📂 04_HuongNghiep_GiaoVien_BaoChi/</button>
+                    <ul class="tree-sub">
+                      <li class="tree-file">📁 GiaoAn_Mau/ <span class="tree-note">— Đề bài & câu hỏi đọc hiểu Ngữ văn</span></li>
+                      <li class="tree-file">📁 BanThao_BaiViet/ &amp; TuLieu_Anh/ <span class="tree-note">— Thực hành biên tập</span></li>
+                    </ul>
+                  </li>
+                  <li class="tree-file">📁 05_SaoLuu_Archive/ <span class="tree-note">— Bản nén cuối mỗi học kỳ</span></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="fig-caption">Hình 1.2: Cấu trúc cây thư mục tương tác dành riêng cho học tập, nhật ký và hướng nghiệp.</div>
+
+          <div class="callout-rose">
+            <span class="callout-title">Quy tắc đặt tên tệp nhất quán</span>
+            <p style="font-family:'Consolas',monospace; font-weight:700; color:var(--plum); margin-bottom:0.45rem;">
+              [YYYYMMDD]_[MaMon/ChuDe]_[TenNoiDung]_[PhienBan/TrangThai].[duoi]
+            </p>
+            <div class="table-wrap" style="margin:0.5rem 0 0;">
+              <table>
+                <thead><tr><th>Tên chưa chuẩn</th><th>Tên chuẩn hóa</th></tr></thead>
+                <tbody>
+                  <tr><td><code>bai tap AI moi nhat final (2).docx</code></td><td><code>20261102_VNU1001_BaoCaoPrompt_v02.docx</code></td></tr>
+                  <tr><td><code>tai lieu nu quyen.pdf</code></td><td><code>20261102_VHVN_NguonNuQuyen_FINAL.pdf</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:1rem;">
+            <div class="paper-card">
+              <h3 style="font-size:1rem; margin-bottom:0.35rem;">Tìm lại trong chớp mắt</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Định dạng ngày theo chuẩn <code>YYYYMMDD</code> giúp các bản thảo tự động xếp đúng dòng thời gian mà không bị xáo trộn.</p>
+            </div>
+            <div class="paper-card">
+              <h3 style="font-size:1rem; margin-bottom:0.35rem;">Chuẩn sao lưu 3-2-1</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Tách riêng khỏi ổ <code>C:</code> giúp đồng bộ đám mây dễ dàng, an toàn hơn rất nhiều mỗi mùa thi hay khi chuyển máy mới.</p>
+            </div>
+            <div class="paper-card">
+              <h3 style="font-size:1rem; margin-bottom:0.35rem;">Thói quen nghề nghiệp</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Người giáo viên hay nhà báo đều sống cùng hàng trăm giáo án và tư liệu; gọn gàng từ hôm nay là nền tảng bền vững cho ngày mai.</p>
+            </div>
+          </div>
+
+          <div class="chapter-pager">
+            <button class="btn-ghost" onclick="openView('projects')">← Tổng quan 6 Chương</button>
+            <button class="btn-plum" onclick="openView('ch2')">Chương tiếp theo: Chương 02 →</button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHƯƠNG 02
+             ================================================================== -->
+        <section id="view-ch2" class="view-section">
+          <div class="chapter-banner">
+            <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#FFF; border:none;">Chương 02 · Mục 2.4</span>
+            <h1>Tìm kiếm & thẩm định nguồn tin học thuật</h1>
+            <div class="meta-strip">
+              <div><span>Chủ đề</span><strong>Nữ quyền trong VHVN (1986–nay)</strong></div>
+              <div><span>Truy cập</span><strong>02/11/2026</strong></div>
+              <div><span>Toán tử</span><strong>6 toán tử nâng cao (&gt;4 chuẩn)</strong></div>
+              <div><span>Thẩm định</span><strong>10 tài liệu · Khung CRAAP</strong></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">I</span> Mục tiêu</h2>
+          <p>
+            Với một sinh viên Văn học mơ về nghề giáo và báo chí, tìm đúng nguồn tin đáng tin cậy cũng giống như chọn được những trang sách sạch để trao đi. Mình thực hành tìm kiếm cho câu hỏi: <em>“Hình tượng và tiếng nói nữ quyền của người phụ nữ trong văn học Việt Nam hiện đại (1986–nay) đã chuyển dịch như thế nào?”</em>
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">II</span> Nhật ký thực hiện — 6 Toán tử nâng cao</h2>
+          <div class="grid-3" style="margin-bottom:1.1rem;">
+            <div class="paper-card" style="padding:1rem;"><strong><code>"..."</code></strong><p style="font-size:0.84rem; color:var(--text-muted);">Khóa chính xác cụm từ chuyên ngành.</p></div>
+            <div class="paper-card" style="padding:1rem;"><strong><code>site:</code></strong><p style="font-size:0.84rem; color:var(--text-muted);">Giới hạn tên miền <code>.edu.vn</code>, <code>.gov.vn</code>, tạp chí.</p></div>
+            <div class="paper-card" style="padding:1rem;"><strong><code>filetype:pdf</code></strong><p style="font-size:0.84rem; color:var(--text-muted);">Lọc thẳng bài nghiên cứu toàn văn PDF.</p></div>
+            <div class="paper-card" style="padding:1rem;"><strong><code>intitle:</code></strong><p style="font-size:0.84rem; color:var(--text-muted);">Bắt buộc từ khóa nằm trong tiêu đề bài.</p></div>
+            <div class="paper-card" style="padding:1rem;"><strong><code>OR</code></strong><p style="font-size:0.84rem; color:var(--text-muted);">Mở rộng truy vấn song ngữ Việt – Anh.</p></div>
+            <div class="paper-card" style="padding:1rem;"><strong><code>-</code></strong><p style="font-size:0.84rem; color:var(--text-muted);">Loại trừ blog cá nhân, trang văn mẫu.</p></div>
+          </div>
+
+          <p style="font-weight:600; font-size:0.9rem; margin-bottom:0.5rem;">3 chuỗi truy vấn kết hợp thực tế (bấm để sao chép):</p>
+          <div class="query-card">
+            <span class="query-code">site:edu.vn OR site:gov.vn "ý thức nữ quyền" "văn học Việt Nam" filetype:pdf -blog</span>
+            <button class="copy-btn" onclick="copyText('site:edu.vn OR site:gov.vn &quot;ý thức nữ quyền&quot; &quot;văn học Việt Nam&quot; filetype:pdf -blog')">Sao chép</button>
+          </div>
+          <div class="query-card">
+            <span class="query-code">intitle:"female subjectivity" OR "discourse on women" "Vietnamese" filetype:pdf</span>
+            <button class="copy-btn" onclick="copyText('intitle:&quot;female subjectivity&quot; OR &quot;discourse on women&quot; &quot;Vietnamese&quot; filetype:pdf')">Sao chép</button>
+          </div>
+          <div class="query-card">
+            <span class="query-code">"thơ nữ Việt Nam đương đại" "1986" -loigiaihay -vietjack</span>
+            <button class="copy-btn" onclick="copyText('&quot;thơ nữ Việt Nam đương đại&quot; &quot;1986&quot; -loigiaihay -vietjack')">Sao chép</button>
+          </div>
+
+          <div class="scholar-mock">
+            <div class="scholar-bar">🔎 intitle:"female subjectivity" OR "discourse on women" "Vietnamese" filetype:pdf -blog</div>
+            <div class="scholar-res">
+              <div style="font-size:0.78rem; color:var(--sage-text);">DOI: 10.65934/mkusj.2026.02.1146 · Mekong University Scientific Journal</div>
+              <div style="font-weight:700; color:var(--plum);">Female Subjectivity in Early Twenty-First-Century Novels by Women Writers from the Mekong Delta</div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">Pham Phi Na (2026) — Bài báo có phương pháp, ngữ liệu và tài liệu tham khảo rõ ràng.</div>
+            </div>
+            <div class="scholar-res">
+              <div style="font-size:0.78rem; color:var(--sage-text);">DOI: 10.18173/2354-1067.2025-0004 · HNUE Journal of Science, 70(1)</div>
+              <div style="font-weight:700; color:var(--plum);">Discourse on Women in the Historical Novel Tu Du Thai Hau by Tran Thuy Mai</div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">Vũ Thị Hạnh (2025) — Tiếp cận tiểu thuyết lịch sử từ diễn ngôn học và phê bình nữ quyền.</div>
+            </div>
+          </div>
+          <div class="fig-caption">Hình 2.1: Mô phỏng kết quả truy vấn kết hợp 5 toán tử trên Google Scholar.</div>
+
+          <h2 class="part-title"><span class="roman-badge">III</span> Thành phẩm & Góc nhìn sâu</h2>
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="filterCraap('all', this)">Tất cả (10)</button>
+            <button class="filter-pill" onclick="filterCraap('veryhigh', this)">Rất cao (5)</button>
+            <button class="filter-pill" onclick="filterCraap('high', this)">Cao (4)</button>
+            <button class="filter-pill" onclick="filterCraap('support', this)">Bổ trợ (1)</button>
+          </div>
+          <div class="table-wrap">
+            <table id="craapTable">
+              <thead>
+                <tr>
+                  <th>STT &amp; Nguồn tài liệu</th>
+                  <th>Tác giả / Uy tín</th>
+                  <th>Cập nhật</th>
+                  <th>Độ tin cậy (DOI / NXB)</th>
+                  <th>Mục đích &amp; Phạm vi</th>
+                  <th>Đánh giá</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-rate="veryhigh"><td><strong>1. Female Subjectivity... Mekong Delta</strong></td><td>Pham Phi Na</td><td>2026</td><td>Mekong Univ Sci. J., DOI <code>10.65934/mkusj.2026.02.1146</code></td><td>Tiểu thuyết nữ đầu thế kỷ XXI</td><td><span class="pill-badge sage">Rất cao</span></td></tr>
+                <tr data-rate="high"><td><strong>2. Nữ giới của Ban Chiêu &amp; tư tưởng “Nữ huấn”</strong></td><td>Bùi Thị Huyền, Dương Thu Hằng &amp; Ôn Thị Mỹ Linh</td><td>2025</td><td>TNU J. Sci. &amp; Tech. 230(11), DOI <code>10.34238/tnu-jst.13372</code></td><td>Nền đối chiếu văn học trung đại</td><td><span class="pill-badge champagne">Cao (Nền)</span></td></tr>
+                <tr data-rate="veryhigh"><td><strong>3. Beauty and the Nation</strong></td><td>Christina E. Firpo</td><td>2026</td><td>Columbia University Press</td><td>Bối cảnh giới &amp; hình ảnh quốc gia</td><td><span class="pill-badge sage">Rất cao</span></td></tr>
+                <tr data-rate="veryhigh"><td><strong>4. Discourse on Women in Tu Du Thai Hau</strong></td><td>Vũ Thị Hạnh</td><td>2025</td><td>HNUE J. Sci. 70(1), DOI <code>10.18173/2354-1067.2025-0004</code></td><td>Tiểu thuyết lịch sử đương đại</td><td><span class="pill-badge sage">Rất cao</span></td></tr>
+                <tr data-rate="veryhigh"><td><strong>5. Cái tôi cá nhân... trong thơ nữ VN đương đại</strong></td><td>Trịnh Phương Dung</td><td>2018</td><td>Tạp chí Văn hóa Nghệ thuật, số 414</td><td>Đọc gần thơ nữ sau 1986</td><td><span class="pill-badge sage">Rất cao</span></td></tr>
+                <tr data-rate="high"><td><strong>6. On Our Own Strength</strong></td><td>Martina Thucnhi Nguyen</td><td>2020</td><td>University of Hawaiʻi Press</td><td>Tiền sử hiện đại hóa</td><td><span class="pill-badge champagne">Cao</span></td></tr>
+                <tr data-rate="veryhigh"><td><strong>7. Ý thức nữ quyền trong VHVN qua 30 năm đổi mới</strong></td><td>Lưu Khánh Thơ (chủ nhiệm)</td><td>2017</td><td>Đề tài cấp Bộ, Viện Văn học / VISTA</td><td>Tổng quan 30 năm Đổi mới</td><td><span class="pill-badge sage">Rất cao</span></td></tr>
+                <tr data-rate="high"><td><strong>8. Gender Equality &amp; Women’s Issues in Vietnam</strong></td><td>Wendy N. Duong</td><td>2001</td><td>Washington Int'l Law Journal, 10(2)</td><td>Nền lịch sử – pháp lý</td><td><span class="pill-badge champagne">Cao</span></td></tr>
+                <tr data-rate="high"><td><strong>9. Truyện Kiều (bản Liễu Văn Đường)</strong></td><td>Nguyễn Du</td><td>1866</td><td>Số hóa trên Wikisource</td><td>Đối chiếu văn bản gốc</td><td><span class="pill-badge champagne">Cao (Gốc)</span></td></tr>
+                <tr data-rate="support"><td><strong>10. Giới thiệu sách Ý thức nữ quyền &amp; thơ nữ...</strong></td><td>Nguyễn Văn Nhượng</td><td>2020</td><td>Tạp chí KHXH Việt Nam</td><td>Bổ trợ metadata thư mục</td><td><span class="pill-badge">Bổ trợ</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-rose">
+            <span class="callout-title">Góc nhìn văn chương từ 10 nguồn tư liệu</span>
+            <p style="font-size:0.93rem;">
+              Từ những vần thơ trĩu nặng phận người trong <em>Truyện Kiều</em> đến trang văn, câu thơ nữ sau năm 1986, người phụ nữ dần bước ra khỏi vai trò “người chịu đựng” để trở thành <strong>chủ thể tự cất tiếng nói</strong> — tự định nghĩa tình yêu, thân thể và quyền lựa chọn của chính mình. Sự chuyển dịch ấy không xóa bỏ quá khứ, mà là cuộc đối thoại dịu dàng nhưng kiên định với những chuẩn mực giới truyền thống.
+            </p>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAccordion(this)">
+              <span>Mở danh mục Tài liệu tham khảo chuẩn Harvard</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="font-size:0.84rem; color:var(--text-muted); line-height:1.7;">
+              <p>Bùi, T.H., Dương, T.H. &amp; Ôn, T.M.L. (2025) “Nữ giới của Ban Chiêu và tư tưởng ‘Nữ huấn’...”, <em>TNU J. Sci. &amp; Tech.</em>, 230(11). DOI: 10.34238/tnu-jst.13372.</p>
+              <p>Duong, W.N. (2001) “Gender Equality and Women’s Issues in Vietnam”, <em>Washington Int’l Law Journal</em>, 10(2).</p>
+              <p>Firpo, C.E. (2026) <em>Beauty and the Nation</em>. New York: Columbia University Press.</p>
+              <p>Lưu, K.T. (2017) <em>Ý thức nữ quyền trong văn học Việt Nam qua 30 năm đổi mới</em>. Hà Nội: Viện Văn học / VISTA.</p>
+              <p>Nguyễn, D. (1866) <em>Truyện Kiều</em> (bản Liễu Văn Đường). Số hóa trên Wikisource.</p>
+              <p>Nguyễn, M.T. (2020) <em>On Our Own Strength</em>. Honolulu: University of Hawaiʻi Press.</p>
+              <p>Nguyễn, V.N. (2020) “Ý thức nữ quyền và thơ nữ đương đại Việt Nam từ 1986 đến nay”, <em>Tạp chí KHXH Việt Nam</em>.</p>
+              <p>Pham, P.N. (2026) “Female Subjectivity...”, <em>Mekong Univ. Sci. J.</em>, 2. DOI: 10.65934/mkusj.2026.02.1146.</p>
+              <p>Trịnh, P.D. (2018) “Cái tôi cá nhân...”, <em>Tạp chí Văn hóa Nghệ thuật</em>, 414.</p>
+              <p>Vũ, T.H. (2025) “Discourse on Women...”, <em>HNUE J. Sci.</em>, 70(1). DOI: 10.18173/2354-1067.2025-0004.</p>
+            </div>
+          </div>
+
+          <div class="chapter-pager">
+            <button class="btn-ghost" onclick="openView('ch1')">← Chương 01</button>
+            <button class="btn-plum" onclick="openView('ch3')">Chương tiếp theo: Chương 03 →</button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHƯƠNG 03
+             ================================================================== -->
+        <section id="view-ch3" class="view-section">
+          <div class="chapter-banner">
+            <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#FFF; border:none;">Chương 03 · Mục 3.4</span>
+            <h1>Nghệ thuật trò chuyện cùng AI</h1>
+            <div class="meta-strip">
+              <div><span>Học phần</span><strong>Tổng quan về AI</strong></div>
+              <div><span>Kỹ thuật</span><strong>Role · CoT · Constraints</strong></div>
+              <div><span>Thực nghiệm</span><strong>3 Tác vụ × 3 Cấp độ</strong></div>
+              <div><span>Kiểm soát</span><strong>Chống ảo giác (Grounding)</strong></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">I</span> Mục tiêu</h2>
+          <p>
+            Với mình, viết Prompt cũng giống như đặt một câu hỏi tinh tế trong giờ thảo luận: hỏi chung chung thì chỉ nhận về lời đáp mờ nhạt, hỏi đúng trọng tâm và rõ ngữ cảnh thì AI mới thực sự trở thành người trợ giảng biết lắng nghe.
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">II &amp; III</span> So sánh 3 cấp độ Prompt &amp; Kết quả</h2>
+          <div class="soft-tabs">
+            <button class="soft-tab active" onclick="showTab('p-task', 'pt1', this)">Tác vụ 1: Tóm tắt tài liệu</button>
+            <button class="soft-tab" onclick="showTab('p-task', 'pt2', this)">Tác vụ 2: Liêm chính học thuật</button>
+            <button class="soft-tab" onclick="showTab('p-task', 'pt3', this)">Tác vụ 3: Ma trận câu hỏi</button>
+          </div>
+
+          <div id="pt1" class="tab-panel p-task active">
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.65rem;">Tài liệu gốc: <em>Kyle Bittle &amp; Omar El-Gayar (2025)</em>, tạp chí <em>Information</em>, tập 16, bài 296 (PRISMA 2020, 4 CSDL, sàng lọc từ 255 hồ sơ còn 41 nghiên cứu).</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cấp độ</th><th>Câu lệnh (Prompt)</th><th>Kết quả &amp; Đánh giá</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="pill-badge">Cơ bản</span></td><td><em>“Tóm tắt file này.”</em></td><td>Đoạn văn dàn trải, mờ nhạt các con số PRISMA và dễ bỏ sót giới hạn nghiên cứu.</td></tr>
+                  <tr><td><span class="pill-badge champagne">Cải tiến</span></td><td>Thêm vai <em>Biên tập viên</em>, yêu cầu nêu chủ đề chính, ý quan trọng dạng gạch đầu dòng và con số đáng chú ý.</td><td>Gọn hơn, dễ đọc hơn nhưng đôi lúc vẫn diễn giải thêm ý ngoài bài báo.</td></tr>
+                  <tr><td><span class="pill-badge sage">Nâng cao</span></td><td>Vai <strong>Chuyên gia Phân tích Thông tin</strong> + quy trình tư duy ngầm <strong>4 bước (CoT)</strong> + cấm suy diễn, giữ nguyên số liệu gốc.</td><td>Sắc bén, chính xác tuyệt đối 255 → 41 nghiên cứu, không thêm thắt thông tin ngoài nguồn.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pt2" class="tab-panel p-task">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cấp độ</th><th>Câu lệnh (Prompt)</th><th>Kết quả &amp; Đánh giá</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="pill-badge">Cơ bản</span></td><td><em>“Giải thích tổng quan về liêm chính học thuật (Academic Integrity).”</em></td><td>Định nghĩa như từ điển, xa rời bối cảnh sinh viên dùng AI tạo sinh.</td></tr>
+                  <tr><td><span class="pill-badge champagne">Cải tiến</span></td><td>Yêu cầu tách rõ <em>dữ kiện có trong bài</em> với <em>phần giải thích bổ sung</em> của AI.</td><td>Minh bạch nguồn hơn, nhưng giọng văn còn hơi cứng và thiếu tình huống gần gũi.</td></tr>
+                  <tr><td><span class="pill-badge sage">Nâng cao</span></td><td>Vai <strong>Cố vấn Đạo đức Nghiên cứu</strong>, nêu tình huống thực tế sinh viên, giữ giọng điệu cởi mở, <em>không giáo điều</em>.</td><td>Rõ ranh giới “trợ giảng vs. làm thay”, dễ nhớ và dễ áp dụng ngay vào bài tập.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pt3" class="tab-panel p-task">
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.65rem;">Tài liệu gốc: <em>Imran &amp; Almusharraf (2023)</em>, <em>Contemporary Educational Technology</em>, 15(4), ep464, DOI: <code>10.30935/cedtech/13605</code> (550 tài liệu ban đầu chọn 30 theo PRISMA).</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cấp độ</th><th>Câu lệnh (Prompt)</th><th>Kết quả &amp; Đánh giá</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="pill-badge">Cơ bản</span></td><td><em>“Tạo câu hỏi ôn tập về bài nghiên cứu.”</em></td><td>Câu hỏi rời rạc, thiên về học thuộc, thiếu đáp án và thang nhận thức.</td></tr>
+                  <tr><td><span class="pill-badge champagne">Cải tiến</span></td><td>Tạo <strong>10 câu hỏi theo thang Bloom</strong> (Nhận biết → Vận dụng), kèm đáp án ngắn bám sát PDF.</td><td>Phân tầng tư duy rõ ràng, bám sát dữ kiện 550 → 30 tài liệu.</td></tr>
+                  <tr><td><span class="pill-badge sage">Nâng cao</span></td><td><strong>Ma trận 10 điểm</strong> có 1 câu vận dụng ngành <strong>Văn học</strong>, ghi rõ trang đối chiếu (hoặc ghi <em>“cần đối chiếu PDF”</em> nếu chưa rõ).</td><td>Đúng chuẩn sư phạm và có cơ chế chống bịa đặt số trang cực kỳ tinh tế.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="callout-sage" style="margin-top:1.25rem;">
+            <span class="callout-title">Cơ chế của LLM — Vẽ bản đồ cho người dẫn đường</span>
+            <p style="font-size:0.93rem;">
+              Mô hình ngôn ngữ lớn (LLM) chọn từng từ tiếp theo theo xác suất thống kê. Khi mình hỏi mơ hồ, không gian đoán mò quá rộng nên AI dễ nói chung chung hoặc sinh ra “ảo giác” (hallucination). Ngược lại, khi mình trao <strong>Vai trò</strong>, vẽ <strong>Quy trình tư duy 4 bước (CoT)</strong> và đặt <strong>Ràng buộc phủ định</strong>, mình đang vẽ sẵn tấm bản đồ rõ lối để AI đi đúng quỹ đạo học thuật.
+            </p>
+          </div>
+
+          <div class="chapter-pager">
+            <button class="btn-ghost" onclick="openView('ch2')">← Chương 02</button>
+            <button class="btn-plum" onclick="openView('ch4')">Chương tiếp theo: Chương 04 →</button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHƯƠNG 04
+             ================================================================== -->
+        <section id="view-ch4" class="view-section">
+          <div class="chapter-banner">
+            <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#FFF; border:none;">Chương 04 · Mục 4.4</span>
+            <h1>Nhịp điệu làm việc nhóm trực tuyến</h1>
+            <div class="meta-strip">
+              <div><span>Chiến dịch</span><strong>“Sống xanh từ điều nhỏ”</strong></div>
+              <div><span>Thời gian</span><strong>01 tuần (vượt hạn 1 ngày)</strong></div>
+              <div><span>Công cụ</span><strong>Trello · Docs · Drive · Teams</strong></div>
+              <div><span>Kết quả</span><strong>5/5 thẻ · 10+ tương tác</strong></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">I</span> Mục tiêu</h2>
+          <p>
+            Điều phối chiến dịch truyền thông số 1 tuần (kế hoạch nội dung, 03 bài đăng mạng xã hội và hướng dẫn phân loại rác) với 4 mục tiêu: đúng hạn 100%, luồng việc dễ truy vết, giao tiếp thấu đáo và kho tài sản gọn gàng để bất kỳ thành viên nào cũng tiếp nhận được ngay.
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">II</span> Hệ sinh thái 4 Công cụ (Chuyển tab để xem mô phỏng)</h2>
+          <div class="soft-tabs">
+            <button class="soft-tab active" onclick="showTab('t-tool', 'tool-trello', this)">Trello (Kanban)</button>
+            <button class="soft-tab" onclick="showTab('t-tool', 'tool-docs', this)">Google Docs</button>
+            <button class="soft-tab" onclick="showTab('t-tool', 'tool-drive', this)">Google Drive</button>
+            <button class="soft-tab" onclick="showTab('t-tool', 'tool-teams', this)">MS Teams</button>
+          </div>
+
+          <div id="tool-trello" class="tab-panel t-tool active">
+            <div class="kanban-grid">
+              <div class="kanban-col">
+                <div class="kanban-head"><span>To Do</span><span>1</span></div>
+                <div class="k-card"><span class="pill-badge" style="font-size:0.65rem; padding:0.1rem 0.45rem;">Nội dung</span><div style="margin-top:0.25rem; font-weight:600;">Tổng hợp số liệu chiến dịch</div><div style="color:var(--text-muted); margin-top:0.2rem;">☑ 0/3 · Ngày 7</div></div>
+              </div>
+              <div class="kanban-col">
+                <div class="kanban-head"><span>Doing</span><span>1</span></div>
+                <div class="k-card"><span class="pill-badge champagne" style="font-size:0.65rem; padding:0.1rem 0.45rem;">Thiết kế</span><div style="margin-top:0.25rem; font-weight:600;">Hướng dẫn phân loại rác</div><div style="color:var(--text-muted); margin-top:0.2rem;">☑ 3/5 · Ngày 5</div></div>
+              </div>
+              <div class="kanban-col">
+                <div class="kanban-head"><span>Review</span><span>1</span></div>
+                <div class="k-card"><span class="pill-badge soft-red" style="font-size:0.65rem; padding:0.1rem 0.45rem;">Chờ duyệt</span><div style="margin-top:0.25rem; font-weight:600;">Soát chính tả &amp; CTA 3 bài đăng</div><div style="color:var(--text-muted); margin-top:0.2rem;">☑ 4/5 · Mai Anh</div></div>
+              </div>
+              <div class="kanban-col">
+                <div class="kanban-head"><span>Done</span><span>2</span></div>
+                <div class="k-card"><span class="pill-badge sage" style="font-size:0.65rem; padding:0.1rem 0.45rem;">Hoàn tất</span><div style="margin-top:0.25rem; font-weight:600;">Content Plan &amp; Cây Drive</div><div style="color:var(--sage-text); margin-top:0.2rem;">✔ 5/5 · Ngày 1</div></div>
+                <div class="k-card"><span class="pill-badge sage" style="font-size:0.65rem; padding:0.1rem 0.45rem;">Hoàn tất</span><div style="margin-top:0.25rem; font-weight:600;">Brief &amp; 03 Caption (PA B)</div><div style="color:var(--sage-text); margin-top:0.2rem;">✔ 5/5 · Ngày 3</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tool-docs" class="tab-panel t-tool">
+            <div class="docs-mock">
+              <div>
+                <div style="font-weight:700; color:var(--plum); margin-bottom:0.4rem;">Heading 2 · Thông điệp bài đăng 01</div>
+                <p style="font-size:0.88rem;">“Mỗi ngày giảm một chiếc túi nilon là thêm một hơi thở dịu dàng cho <span class="docs-suggest">trái đất quanh mình</span>.”</p>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.5rem;"><em>Chế độ đang bật: Suggesting mode (đề xuất, không ghi đè văn bản của bạn).</em></p>
+              </div>
+              <div class="docs-comment">
+                <strong>@MaiAnh</strong> (đã gắn thẻ): “Mình rút gọn câu CTA để người đọc trên điện thoại dễ lướt hơn nhé. Mọi người chốt phương án B trước 20h nha!”
+              </div>
+            </div>
+          </div>
+
+          <div id="tool-drive" class="tab-panel t-tool">
+            <div class="paper-card" style="font-family:'Consolas',monospace; font-size:0.86rem; line-height:1.9;">
+              📂 ChienDich_SongXanh_2026/<br/>
+              ├── 📁 01_Brief/<br/>
+              ├── 📁 02_Content/ &nbsp; 📄 20261110_Caption_v02_MaiAnh.docx<br/>
+              ├── 📁 03_Design/<br/>
+              ├── 📁 04_Export/ &nbsp;&nbsp; 📁 Approved/ <span style="font-family:var(--font-sans); color:var(--sage-text);">(Nguồn duy nhất)</span><br/>
+              └── 📁 05_References/ <span style="font-family:var(--font-sans); color:var(--text-muted);">(Chỉ cấp quyền xem)</span>
+            </div>
+          </div>
+
+          <div id="tool-teams" class="tab-panel t-tool">
+            <div class="teams-mock">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--plum); margin-bottom:0.5rem;">📌 Kênh #campaign · Thông báo ghim</div>
+              <div class="teams-msg">
+                <strong>Cập nhật tiến độ ngày 4 (mẫu 3 phần):</strong><br/>
+                • <strong>Việc đã xong:</strong> Hoàn thiện brief &amp; 3 caption (đã chuyển vào thư mục Approved).<br/>
+                • <strong>Điểm đang chờ:</strong> Phiên bản xuất PNG cuối của bộ phân loại rác.<br/>
+                • <strong>Cần phản hồi trước:</strong> 21:00 tối nay để kịp rà soát chính tả và xuất bản sớm 1 ngày.
+              </div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">III</span> Nhật ký 7 ngày &amp; Tối ưu hóa quy trình</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vướng mắc thực tế</th><th>Cách mình nhẹ nhàng tháo gỡ</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Trùng lặp phiên bản</strong></td><td>Thống nhất Google Drive là nguồn chính thức duy nhất (<code>Approved</code>), chỉ gửi đường dẫn thay vì đính kèm file qua khung chat.</td></tr>
+                <tr><td><strong>Phản hồi lệch nhịp</strong></td><td>Đặt rõ hạn chót phản hồi, soạn sẵn 2 phương án ngắn gọn kèm tiêu chí chọn để đồng đội dễ góp ý nhanh.</td></tr>
+                <tr><td><strong>Khác biệt quan điểm</strong></td><td>Chuyển tranh luận cảm tính thành chấm theo tiêu chí chung: <em>Rõ ràng – Ngắn gọn – Có lời kêu gọi hành động (CTA)</em>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chapter-pager">
+            <button class="btn-ghost" onclick="openView('ch3')">← Chương 03</button>
+            <button class="btn-plum" onclick="openView('ch5')">Chương tiếp theo: Chương 05 →</button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHƯƠNG 05
+             ================================================================== -->
+        <section id="view-ch5" class="view-section">
+          <div class="chapter-banner">
+            <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#FFF; border:none;">Chương 05 · Mục 5.4</span>
+            <h1>Sáng tạo nội dung cùng AI</h1>
+            <div class="meta-strip">
+              <div><span>Sản phẩm</span><strong>Infographic dọc 1080×1350 px</strong></div>
+              <div><span>Công cụ</span><strong>ChatGPT · DALL·E 3 · Canva AI</strong></div>
+              <div><span>Đối tượng</span><strong>Người dùng trẻ 15–25 tuổi</strong></div>
+              <div><span>Thông điệp</span><strong>Dữ liệu cá nhân là tài sản</strong></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">I</span> Mục tiêu &amp; Ý tưởng</h2>
+          <p>
+            Biến những quy tắc bảo mật vốn khô khan thành một ấn phẩm thị giác dễ hiểu, dễ nhớ trên màn hình điện thoại với thông điệp: <strong>“Dữ liệu cá nhân là tài sản — hãy nâng niu và bảo vệ trước khi chia sẻ.”</strong>
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">II</span> Quy trình 5 bước &amp; Nguyên văn 3 Prompt</h2>
+          <div class="paper-card" style="font-size:0.9rem; margin-bottom:1rem;">
+            <strong>Bước 1:</strong> Xác định vấn đề &amp; đối tượng (15–25 tuổi) → <strong>Bước 2:</strong> Phát triển nội dung (ChatGPT) → <strong>Bước 3:</strong> Tạo minh họa không chữ (DALL·E 3) → <strong>Bước 4:</strong> Thiết kế bố cục (Canva AI) → <strong>Bước 5:</strong> Hậu kỳ, kiểm tra độ tương phản &amp; đọc thử trên điện thoại.
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-head" onclick="toggleAccordion(this)">
+              <span>Mở xem nguyên văn 3 Prompt (có mẹo cấm sinh chữ cho DALL·E 3)</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" style="font-size:0.86rem; display:grid; gap:0.75rem;">
+              <div><strong>ChatGPT:</strong> <em>“Bạn là chuyên gia truyền thông giáo dục. Đề xuất nội dung infographic dọc ‘5 nguyên tắc bảo vệ dữ liệu cá nhân trên mạng xã hội’ cho người trẻ. Mỗi nguyên tắc gồm tiêu đề ≤7 từ, giải thích ≤18 từ và 1 hành động cụ thể. Giọng văn thân thiện, không hù dọa.”</em></div>
+              <div><strong>DALL·E 3:</strong> <em>“Flat vector illustration for a Vietnamese digital safety infographic: a smartphone protected by a blue shield and padlock, icons for privacy and 2FA, blue and yellow palette, <strong>no words, no letters, no logo</strong>.”</em></div>
+              <div><strong>Canva AI:</strong> <em>“Tạo bố cục infographic dọc 1080×1350 px tối giản, nền sáng, xanh dương chính và vàng nhấn, có 5 khối đánh số và CTA, ưu tiên khả năng đọc trên điện thoại.”</em></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">III</span> Khu trưng bày Infographic &amp; So sánh công cụ</h2>
+          <div class="info-privacy">
+            <div class="info-privacy-head">
+              <span class="info-privacy-badge">An toàn số · 15–25 tuổi</span>
+              <h3>5 NGUYÊN TẮC BẢO VỆ DỮ LIỆU CÁ NHÂN TRÊN MẠNG XÃ HỘI</h3>
+              <p style="font-size:0.85rem; color:#D8E7FA;">Dữ liệu cá nhân là tài sản — hãy nâng niu và bảo vệ trước khi chia sẻ</p>
+            </div>
+            <div class="info-privacy-visual">
+              <svg width="210" height="106" viewBox="0 0 210 106" fill="none" aria-label="Minh họa điện thoại được bảo vệ">
+                <circle cx="105" cy="53" r="46" fill="#EBF3FD"/>
+                <rect x="81" y="12" width="48" height="82" rx="9" fill="#103563"/>
+                <rect x="86" y="21" width="38" height="62" rx="4" fill="#FFFFFF"/>
+                <path d="M105 29L124 37V52C124 64 115.8 74 105 78C94.2 74 86 64 86 52V37L105 29Z" fill="#1C5191" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="98" y="50" width="14" height="12" rx="2.5" fill="#F6C431"/>
+                <path d="M101 50V46.5C101 44.3 102.8 42.5 105 42.5C107.2 42.5 109 44.3 109 46.5V50" stroke="#F6C431" stroke-width="2.2"/>
+                <circle cx="42" cy="38" r="14" fill="#DBEAFE"/><text x="42" y="42" text-anchor="middle" font-size="9" font-weight="800" fill="#103563">2FA</text>
+                <circle cx="168" cy="38" r="14" fill="#FEF3C7"/><path d="M162 38L166 42L174 34" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="42" cy="72" r="12" fill="#FEF3C7"/><circle cx="42" cy="72" r="3.5" fill="#B45309"/>
+                <circle cx="168" cy="72" r="12" fill="#DBEAFE"/><rect x="163" y="69" width="10" height="6" rx="1.5" fill="#103563"/>
+              </svg>
+            </div>
+            <div class="info-privacy-list">
+              <div class="info-privacy-item"><div class="info-p-num">1</div><div><strong style="font-size:0.9rem; color:#103563;">Chia sẻ có chọn lọc</strong><p style="font-size:0.8rem; color:#475569;">Tránh để lộ địa chỉ nhà, số điện thoại hay lịch trình di chuyển công khai.</p></div></div>
+              <div class="info-privacy-item"><div class="info-p-num">2</div><div><strong style="font-size:0.9rem; color:#103563;">Bảo mật tài khoản</strong><p style="font-size:0.8rem; color:#475569;">Dùng mật khẩu mạnh riêng biệt và bật xác thực hai yếu tố (2FA).</p></div></div>
+              <div class="info-privacy-item"><div class="info-p-num">3</div><div><strong style="font-size:0.9rem; color:#103563;">Kiểm soát người xem</strong><p style="font-size:0.8rem; color:#475569;">Giới hạn quyền riêng tư ở chế độ Bạn bè và rà soát bài được gắn thẻ.</p></div></div>
+              <div class="info-privacy-item"><div class="info-p-num">4</div><div><strong style="font-size:0.9rem; color:#103563;">Cẩn trọng với liên kết lạ</strong><p style="font-size:0.8rem; color:#475569;">Kiểm tra kỹ tên miền gốc trước khi nhấp hay đăng nhập tài khoản.</p></div></div>
+              <div class="info-privacy-item"><div class="info-p-num">5</div><div><strong style="font-size:0.9rem; color:#103563;">Rà soát quyền truy cập</strong><p style="font-size:0.8rem; color:#475569;">Gỡ bỏ quyền vị trí, micro, danh bạ của ứng dụng không còn sử dụng.</p></div></div>
+            </div>
+            <div class="info-p-cta">🔒 Hãy kiểm tra lại cài đặt riêng tư của bạn ngay hôm nay!</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tiêu chí</th><th>ChatGPT</th><th>DALL·E 3</th><th>Canva AI</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Thế mạnh</strong></td><td>Lập dàn ý, rút gọn câu chữ.</td><td>Tạo minh họa vector nhanh.</td><td>Gợi ý bố cục &amp; phối màu.</td></tr>
+                <tr><td><strong>Hạn chế</strong></td><td>Dễ chung chung, cần kiểm chứng.</td><td>Hay lỗi chữ, phải cấm chữ.</td><td>Mẫu dễ đại trà, cần chỉnh tay.</td></tr>
+                <tr><td><strong>Vai trò trong bài</strong></td><td>Xương sống nội dung.</td><td>Điểm nhấn thị giác.</td><td>Hoàn thiện ấn phẩm cuối.</td></tr>
+                <tr><td><strong>Mức độ kiểm soát</strong></td><td>Cao sau khi biên tập.</td><td>Trung bình ở chi tiết hình.</td><td>Cao khi tự căn chỉnh.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chapter-pager">
+            <button class="btn-ghost" onclick="openView('ch4')">← Chương 04</button>
+            <button class="btn-plum" onclick="openView('ch6')">Chương tiếp theo: Chương 06 →</button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHƯƠNG 06
+             ================================================================== -->
+        <section id="view-ch6" class="view-section">
+          <div class="chapter-banner">
+            <span class="pill-badge" style="background:rgba(255,255,255,0.2); color:#FFF; border:none;">Chương 06 · Mục 6.4</span>
+            <h1>AI có trách nhiệm — Bộ nguyên tắc 5T</h1>
+            <div class="meta-strip">
+              <div><span>Chính sách gốc</span><strong>NEU (09/06/2026)</strong></div>
+              <div><span>Đối chiếu</span><strong>ĐH Mở · UNESCO · APA</strong></div>
+              <div><span>Mức áp dụng</span><strong>Mức VÀNG (có điều kiện)</strong></div>
+              <div><span>Kim chỉ nam</span><strong>Bộ nguyên tắc cá nhân 5T</strong></div>
+            </div>
+          </div>
+
+          <h2 class="part-title"><span class="roman-badge">I</span> Mục tiêu</h2>
+          <p>
+            Xây dựng một bộ nguyên tắc đạo đức cá nhân vừa rõ ràng, vừa gần gũi để mình luôn vững vàng trước sức hấp dẫn của AI tạo sinh — bảo vệ sự trung thực và năng lực tự học của bản thân.
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">II</span> Mô hình Đỏ – Vàng – Xanh &amp; Đối chiếu Chính sách</h2>
+          <div class="grid-3">
+            <div class="paper-card" style="background:var(--bg-red-soft); border-color:#EBC9CE;">
+              <span class="pill-badge soft-red">Mức ĐỎ · Cấm</span>
+              <p style="font-size:0.86rem; margin-top:0.5rem;">Thi tập trung, kiểm tra năng lực nền tảng — tuyệt đối không dùng AI làm thay.</p>
+            </div>
+            <div class="paper-card" style="background:var(--bg-champagne); border-color:#E8D3A2;">
+              <span class="pill-badge champagne">Mức VÀNG · Có điều kiện</span>
+              <p style="font-size:0.86rem; margin-top:0.5rem;"><strong>Áp dụng cho bài này:</strong> Gợi ý dàn ý, phản biện; tự kiểm chứng nguồn gốc và khai báo prompt.</p>
+            </div>
+            <div class="paper-card" style="background:var(--bg-sage); border-color:#CADBC8;">
+              <span class="pill-badge sage">Mức XANH · Khuyến khích</span>
+              <p style="font-size:0.86rem; margin-top:0.5rem;">Công cụ nghề nghiệp (sinh mã, dịch kỹ thuật) khi đề bài ghi rõ cho phép.</p>
+            </div>
+          </div>
+
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0.85rem;">
+            Bên cạnh mô hình của <strong>Khoa CNTT – ĐH Kinh tế Quốc dân (2026)</strong>, mình đối chiếu thêm <strong>ĐH Mở TP.HCM (2025)</strong> (yêu cầu lưu hồ sơ, giới hạn AI không quá 20%), khung lấy con người làm trung tâm của <strong>UNESCO (2023)</strong> và hướng dẫn trích dẫn của <strong>APA (2025)</strong>.
+          </p>
+
+          <h2 class="part-title"><span class="roman-badge">III</span> Bộ nguyên tắc cá nhân “5T” &amp; Infographic</h2>
+          <div class="info-5t">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="color:var(--plum); font-family:var(--font-serif); font-size:1.15rem;">Quy trình 5T khi học cùng AI</strong>
+              <div>
+                <span class="pill-badge soft-red">Chốt Đỏ: Dừng kiểm tra</span>
+                <span class="pill-badge sage">Chốt Xanh: Đủ bằng chứng</span>
+              </div>
+            </div>
+            <div class="grid-5t">
+              <div class="t-box"><div class="t-num">1</div><strong style="font-size:0.88rem; color:var(--plum);">Tự làm</strong><p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">Tự đọc, tự nghĩ luận điểm cốt lõi trước khi hỏi AI.</p></div>
+              <div class="t-box"><div class="t-num">2</div><strong style="font-size:0.88rem; color:var(--plum);">Trung thực</strong><p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">Khai báo công cụ, prompt chính và phần mình đã sửa.</p></div>
+              <div class="t-box stop"><div class="t-num">3</div><strong style="font-size:0.88rem; color:var(--red-text);">Thẩm định</strong><p style="font-size:0.78rem; color:#7F2B36; margin-top:0.25rem;">Truy về tài liệu gốc; không dùng AI làm bằng chứng.</p></div>
+              <div class="t-box"><div class="t-num">4</div><strong style="font-size:0.88rem; color:var(--plum);">Tôn trọng</strong><p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">Không tải dữ liệu cá nhân, bài bạn hay tài liệu mật.</p></div>
+              <div class="t-box go"><div class="t-num">5</div><strong style="font-size:0.88rem; color:var(--sage-text);">Theo dõi</strong><p style="font-size:0.78rem; color:var(--sage-text); margin-top:0.25rem;">Tự hỏi mình hiểu sâu hơn hay chỉ có bài văn bóng bẩy.</p></div>
+            </div>
+          </div>
+
+          <h3 style="margin:1.35rem 0 0.7rem; font-size:1.15rem;">5 Thách thức Đạo đức AI &amp; Giải pháp thực tiễn</h3>
+          <div class="accordion-item open"><button class="accordion-head" onclick="toggleAccordion(this)"><span>1. Hỗ trợ hợp lý vs. Gian lận học thuật</span><span class="accordion-icon">+</span></button><div class="accordion-body">Ranh giới nằm ở mục tiêu đánh giá. Giải pháp: luôn giữ nhật ký 4 bước prompt và chỉ dùng AI ở mức hỗ trợ phản biện, tuyệt đối không để AI viết thay phần tư duy cốt lõi.</div></div>
+          <div class="accordion-item"><button class="accordion-head" onclick="toggleAccordion(this)"><span>2. Sở hữu trí tuệ, bản quyền &amp; trích dẫn</span><span class="accordion-icon">+</span></button><div class="accordion-body">AI có thể gợi ý tài liệu hoặc DOI ảo. Giải pháp: chỉ giữ lại thông tin mà chính tay mình mở đọc được từ bản gốc chính thức.</div></div>
+          <div class="accordion-item"><button class="accordion-head" onclick="toggleAccordion(this)"><span>3. Quyền riêng tư &amp; bảo mật dữ liệu</span><span class="accordion-icon">+</span></button><div class="accordion-body">Ẩn danh hóa thông tin trước khi nhập vào chatbot công cộng; không tải hồ sơ cá nhân, đề thi hay tài liệu nội bộ lên mạng.</div></div>
+          <div class="accordion-item"><button class="accordion-head" onclick="toggleAccordion(this)"><span>4. Thiên kiến thuật toán (Bias) — góc nhìn Văn học &amp; Báo chí</span><span class="accordion-icon">+</span></button><div class="accordion-body">Dữ liệu huấn luyện thiên lệch có thể làm phẳng sắc thái văn hóa, vùng miền, giới tính. Với sinh viên Văn học và nhà báo tương lai, giải pháp là luôn đối chiếu đa nguồn bản địa và giữ sự nhạy cảm nhân văn khi biên tập.</div></div>
+          <div class="accordion-item"><button class="accordion-head" onclick="toggleAccordion(this)"><span>5. Sự phụ thuộc &amp; xói mòn kỹ năng tự học</span><span class="accordion-icon">+</span></button><div class="accordion-body">Tập thói quen viết nháp trước khi mở AI và chỉ nộp bài khi bản thân có thể tự thuyết trình, bảo vệ toàn bộ lập luận mà không cần nhìn gợi ý.</div></div>
+
+          <div class="callout-rose" style="font-size:0.82rem; margin-top:1.25rem;">
+            <span class="callout-title">Tài liệu tham khảo [1]–[4]</span>
+            <p>[1] Khoa CNTT, Trường Công nghệ, ĐH Kinh tế Quốc dân (2026), <em>Quy định sử dụng AI trong học tập</em>.</p>
+            <p>[2] Trường ĐH Mở TP.HCM (2025), <em>Quyết định 623 về sử dụng công cụ AI tạo sinh</em>.</p>
+            <p>[3] UNESCO (2023), <em>Guidance for generative AI in education and research</em>.</p>
+            <p>[4] American Psychological Association (2025), <em>How to cite ChatGPT</em>.</p>
+          </div>
+
+          <div class="chapter-pager">
+            <button class="btn-ghost" onclick="openView('ch5')">← Chương 05</button>
+            <button class="btn-plum" onclick="openView('summary')">Đọc Trang cuối · Tự bạch →</button>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             VIEW: TRANG CUỐI · TỰ BẠCH (SUMMARY)
+             ================================================================== -->
+        <section id="view-summary" class="view-section">
+          <div class="letter-card">
+            <span class="pill-badge">Trang cuối · Thư nhỏ gửi chính mình &amp; thầy cô</span>
+            <h1 class="sec-heading" style="margin-top:0.8rem;">Tự bạch cuối hành trình</h1>
+            <p style="font-style:italic; color:var(--text-muted); margin-bottom:1.5rem;">
+              Khép lại 6 chương thực hành của học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>...
+            </p>
+
+            <h2 class="part-title" style="margin-top:0.5rem;"><span class="roman-badge">1</span> Cảm nhận xuyên suốt hành trình</h2>
+            <p style="font-size:0.95rem;">
+              Là một sinh viên ngành Văn học yêu việc viết nhật ký trên giấy và lật từng trang sách in, mình từng nghĩ công nghệ số và Trí tuệ nhân tạo là một thế giới khô khan, xa lạ với cảm xúc. Nhưng đi qua 6 chương nhỏ này, mình chợt nhận ra công nghệ thật ra rất dịu dàng khi được dùng đúng cách. Nó không làm khô cứng con chữ, mà giúp những câu chuyện và nghiên cứu của mình trở nên ngăn nắp, đáng tin cậy và có sức lan tỏa rộng hơn.
+            </p>
+
+            <h2 class="part-title"><span class="roman-badge">2</span> Những kỹ năng số &amp; AI tâm đắc nhất</h2>
+            <div class="paper-card" style="background:var(--bg-silk);">
+              <div class="skill-row"><div class="skill-label"><span>Tìm kiếm học thuật bằng &gt;4 toán tử &amp; khung CRAAP</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%;"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>Kỹ thuật viết Prompt &amp; kiểm chứng chống ảo giác</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%;"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>Tổ chức lưu trữ &amp; hợp tác Trello / Docs / Drive / Teams</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill sage" style="width:90%;"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>Đạo đức AI &amp; thực hành Bộ nguyên tắc 5T</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill sage" style="width:95%;"></div></div></div>
+            </div>
+
+            <h2 class="part-title"><span class="roman-badge">3</span> Những khoảng chững &amp; cách mình bước qua</h2>
+            <div class="grid-2">
+              <div class="paper-card"><strong style="color:var(--plum);">Tệp lộn xộn &amp; nỗi lo mất bản thảo</strong><p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">→ Mình xây cây thư mục riêng trên ổ <code>D:</code>, áp dụng quy tắc đặt tên theo ngày và sao lưu định kỳ.</p></div>
+              <div class="paper-card"><strong style="color:var(--plum);">Biển thông tin ngập tràn khó chọn lọc</strong><p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">→ Mình làm chủ 6 toán tử tìm kiếm và chỉ tin những nguồn mở đọc được bản gốc có DOI/NXB uy tín.</p></div>
+              <div class="paper-card"><strong style="color:var(--plum);">Từng muốn AI “làm hộ” cho nhanh</strong><p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">→ Mình học cách chậm lại, tự viết dàn ý trước và để AI đóng vai người phản biện đúng nguyên tắc 5T.</p></div>
+              <div class="paper-card"><strong style="color:var(--plum);">Phản hồi lệch nhịp &amp; lỗi chữ khi tạo ảnh</strong><p style="font-size:0.86rem; color:var(--text-muted); margin-top:0.25rem;">→ Mình đặt hạn chót phản hồi rõ ràng trên Teams, và cấm AI sinh chữ khi tạo minh họa bằng DALL·E 3.</p></div>
+            </div>
+
+            <h2 class="part-title"><span class="roman-badge">4</span> Sự trưởng thành &amp; Kế hoạch tương lai</h2>
+            <div class="grid-3">
+              <div class="paper-card" style="border-top:3px solid var(--plum);">
+                <span class="pill-badge" style="margin-bottom:0.5rem;">4 năm đại học</span>
+                <h3 style="font-size:1rem; margin-bottom:0.3rem;">Đạt kết quả Xuất sắc</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted);">Duy trì kỷ luật lưu trữ, nghiên cứu học thuật chuẩn CRAAP và liêm chính 5T tại VNU-USSH.</p>
+              </div>
+              <div class="paper-card" style="border-top:3px solid var(--rose-gold);">
+                <span class="pill-badge champagne" style="margin-bottom:0.5rem;">Trên bục giảng</span>
+                <h3 style="font-size:1rem; margin-bottom:0.3rem;">Giáo viên Ngữ văn</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted);">Soạn giáo án trực quan, thiết kế ma trận câu hỏi đọc hiểu sâu sắc và truyền lửa đọc sách.</p>
+              </div>
+              <div class="paper-card" style="border-top:3px solid var(--sage-text);">
+                <span class="pill-badge sage" style="margin-bottom:0.5rem;">Tại tòa soạn</span>
+                <h3 style="font-size:1rem; margin-bottom:0.3rem;">Nhà báo / Biên tập</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted);">Kiểm chứng nguồn tin nghiêm ngặt, biên tập tinh tế và giữ vững đạo đức trước tin giả/AI.</p>
+              </div>
+            </div>
+
+            <div class="callout-rose" style="margin-top:1.75rem;">
+              <span class="callout-title">Lời cam kết Liêm chính Học thuật</span>
+              <p style="font-size:0.88rem;">
+                Mình cam kết toàn bộ nội dung trong cuốn Digital Portfolio này phản ánh trung thực quá trình học tập của bản thân. Các công cụ AI chỉ được sử dụng ở <strong>Mức VÀNG</strong> (hỗ trợ gợi ý cấu trúc, biên tập diễn đạt và minh họa); mọi quyết định chọn nguồn, kiểm chứng dữ liệu và chịu trách nhiệm học thuật cuối cùng đều do chính mình thực hiện.
+              </p>
+            </div>
+
+            <div class="signature-block">
+              <div style="font-size:0.82rem; color:var(--text-muted);">Hà Nội, tháng 12 năm 2026</div>
+              <div class="script">Vàng Mai Anh</div>
+              <div style="font-size:0.82rem; color:var(--text-muted);">MSV: 26032708 · Lớp VNU 1001 QHX15-16 / K71 VH. A<br/>Ngành Văn học · Trường ĐH Khoa học Xã hội và Nhân văn, ĐHQGHN</div>
+            </div>
+          </div>
+
+          <footer>
+            <p>© 2026 <strong>Vàng Mai Anh</strong> (26032708) · Digital Portfolio — Nhập môn Công nghệ số và Ứng dụng AI</p>
+            <p style="margin-top:0.2rem;">Ngành Văn học · Trường Đại học Khoa học Xã hội và Nhân văn, Đại học Quốc gia Hà Nội (VNU-USSH)</p>
+          </footer>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép câu lệnh!</div>
+
+  <script>
+    const viewProgress = {
+      home: { step: 1, pct: 16, text: 'Lời ngỏ' },
+      projects: { step: 1, pct: 24, text: '6 Chương' },
+      ch1: { step: 1, pct: 32, text: '1 / 6' },
+      ch2: { step: 2, pct: 46, text: '2 / 6' },
+      ch3: { step: 3, pct: 60, text: '3 / 6' },
+      ch4: { step: 4, pct: 74, text: '4 / 6' },
+      ch5: { step: 5, pct: 86, text: '5 / 6' },
+      ch6: { step: 6, pct: 95, text: '6 / 6' },
+      summary: { step: 6, pct: 100, text: 'Hoàn tất' }
+    };
+
+    function openView(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.spine-btn, .spine-subbtn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewId);
+      });
+
+      const info = viewProgress[viewId] || viewProgress.home;
+      document.getElementById('progressFill').style.width = info.pct + '%';
+      document.getElementById('progressText').textContent = info.text;
+
+      toggleMobileDrawer(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleChaptersMenu() {
+      const sub = document.getElementById('chapSublist');
+      const arrow = document.getElementById('chapArrow');
+      const isCollapsed = sub.classList.toggle('collapsed');
+      arrow.textContent = isCollapsed ? '▸' : '▾';
+      openView('projects');
+    }
+
+    function toggleMobileDrawer(forceState) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', shouldOpen);
+      backdrop.classList.toggle('open', shouldOpen);
+    }
+
+    function toggleAccordion(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    function toggleTree(btn) {
+      const sub = btn.nextElementSibling;
+      if (sub && sub.classList.contains('tree-sub')) {
+        sub.classList.toggle('collapsed');
+      }
+    }
+
+    function filterChapters(group, btnEl) {
+      btnEl.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('#chapterRows .spine-row').forEach(row => {
+        row.style.display = (group === 'all' || row.dataset.group === group) ? '' : 'none';
+      });
+    }
+
+    function filterCraap(rate, btnEl) {
+      btnEl.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('#craapTable tbody tr').forEach(row => {
+        row.style.display = (rate === 'all' || row.dataset.rate === rate) ? '' : 'none';
+      });
+    }
+
+    function showTab(groupClass, panelId, btnEl) {
+      btnEl.parentElement.querySelectorAll('.soft-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('.' + groupClass).forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById(panelId);
+      if (panel) panel.classList.add('active');
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Đã sao chép câu lệnh tìm kiếm!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
